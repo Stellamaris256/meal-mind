@@ -1,0 +1,11 @@
+<h2>Recipes</h2>
+
+<form method="get">
+    <input name="q" placeholder="Search recipes...">
+</form>
+
+<ul>
+    {% for r in recipes %}
+        <li><a href="/recipes/{{ r.id }}/">{{ r.title }}</a></li>
+    {% endfor %}
+</ul>

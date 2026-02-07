@@ -1,0 +1,16 @@
+<h2>{{ recipe.title }}</h2>
+
+{% if recipe.image %}
+    <img src="{{ recipe.image.url }}" width="200">
+{% endif %}
+
+<p>{{ recipe.description }}</p>
+
+<h3>Ingredients:</h3>
+<ul>
+    {% for item in Ingredients %}
+        <li>{{ items.quantity }}
+{{ item.unit }}
+{{ items.Ingredients.name }}</li>
+    {% endfor %}
+</ul>

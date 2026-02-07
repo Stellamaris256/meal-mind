@@ -1,0 +1,36 @@
+<h2> Weekly Planner</h2>
+
+<table border="1" cellpadding="6"> 
+    <tr>
+        <th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th>
+    </tr>
+
+        {% for d in "Mon Tue Wed Thu Fri Sat Sun".split %}
+    <tr>
+        <td>{{ d }}</td>
+
+        {% for meal in "Breakfast Lunch Dinner".split %}
+        <td>
+            {% for item in items %}
+                {% if item.day == d and items.meal_type == %}
+        {{ item.recipe.title }}
+            {% endif %}
+            {% endfor %}
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="day" value="{{ d }}">
+                <input type="hidden" name="meal_type" value="{{ meal }}">
+                <select name="recipe">
+                    {% for r in recipes %}
+                    <option value="{{ r .id}}">{{ r .title }}</option>
+                        {% endfor %}
+                </select>
+                <button type="submit">Add</button>
+            </form>
+        </td>
+        {% endfor %}
+
+    </tr>
+    {% endfor %}
+</table>
